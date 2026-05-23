@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HealthHub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#1e293b;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+header h1{
+    font-size:42px;
+}
+
+header p{
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+    margin-top:30px;
+}
+
+.role-selection{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.role-card{
+    background:white;
+    padding:30px;
+    width:320px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.role-card h2{
+    margin-bottom:15px;
+}
+
+.role-card button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:14px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.section{
+    display:none;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    margin-bottom:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #cbd5e1;
+}
+
+textarea{
+    min-height:100px;
+}
+
+.submit-btn{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:15px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:10px;
+}
+
+.success{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+
+.queue-card{
+    background:#e0f2fe;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    cursor:pointer;
+    border-left:5px solid #0284c7;
+}
+
+.queue-card:hover{
+    background:#bae6fd;
+}
+
+.patient-info{
+    background:#f8fafc;
+    padding:20px;
+    border-radius:12px;
+    border:1px solid #e2e8f0;
+    margin-bottom:20px;
+}
+
+.image-preview img{
+    width:120px;
+    margin-top:10px;
+    margin-right:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>HealthHub</h1>
+
+    <p>Smart Healthcare Management System</p>
+
+</header>
+
+<div class="container">
+
+    <div class="role-selection">
+
+        <div class="role-card">
+
+            <h2>Patient Portal</h2>
+
+            <p>Submit health information and request appointments.</p>
+
+            <button onclick="showPatient()">
+                Access as Patient
+            </button>
+
+        </div>
+
+        <div class="role-card">
+
+            <h2>Doctor Portal</h2>
+
+            <p>Manage patient queue and records.</p>
+
+            <button onclick="showDoctor()">
+                Access as Doctor
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- PATIENT PORTAL -->
+
+    <div id="patientSection" class="section">
+
+        <h2>Patient Information</h2>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="pname">
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <input type="text" id="paddress">
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="page">
+        </div>
+
+        <div class="form-group">
+            <label>Sex</label>
+            <select id="psex">
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Past Medical History</label>
+            <textarea id="ppmh"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Family History</label>
+            <textarea id="pfh"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Chief Complaint</label>
+            <textarea id="pcc"></textarea>
+        </div>
+
+        <hr style="margin:30px 0;">
+
+        <h2>Book Appointment</h2>
+
+        <div class="form-group">
+            <label>Appointment Date</label>
+            <input type="date" id="pdate">
+        </div>
+
+        <div class="form-group">
+            <label>Appointment Time</label>
+            <input type="time" id="ptime">
+        </div>
+
+        <hr style="margin:30px 0;">
+
+        <h2>Medical Certificate Request</h2>
+
+        <div class="form-group">
+            <label>Reason for Request</label>
+            <textarea id="pcert"></textarea>
+        </div>
+
+        <button class="submit-btn" onclick="submitPatient()">
+            Submit Information
+        </button>
+
+        <div id="patientSuccess" class="success"></div>
+
+    </div>
+
+    <!-- DOCTOR PORTAL -->
+
+    <div id="doctorSection" class="section">
+
+        <h2>Patients In Queue</h2>
+
+        <div id="queueList"></div>
+
+        <hr style="margin:30px 0;">
+
+        <h2>Patient Records</h2>
+
+        <div class="form-group">
+
+            <label>Search Patient Record</label>
+
+            <input
+                type="text"
+                id="searchPatient"
+                placeholder="Search patient name..."
+                onkeyup="searchPatient()"
+            >
+
+        </div>
+
+        <div id="patientRecords"></div>
+
+        <hr style="margin:30px 0;">
+
+        <div id="patientDetails" class="patient-info">
+
+            <h3>No Patient Selected</h3>
+
+        </div>
+
+        <h2>SOAP Notes</h2>
+
+        <div class="form-group">
+            <label>Subjective</label>
+            <textarea id="subjective"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Objective</label>
+            <textarea id="objective"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Upload Labs / Imaging</label>
+            <input type="file" id="labImages" multiple accept="image/*">
+        </div>
+
+        <div class="image-preview" id="imagePreview"></div>
+
+        <div class="form-group">
+            <label>Assessment</label>
+            <textarea id="assessment"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Plan</label>
+            <textarea id="plan"></textarea>
+        </div>
+
+        <hr style="margin:30px 0;">
+
+        <h2>Follow-Up Schedule</h2>
+
+        <div class="form-group">
+            <label>Follow-Up Date</label>
+            <input type="date" id="followDate">
+        </div>
+
+        <div class="form-group">
+            <label>Follow-Up Time</label>
+            <input type="time" id="followTime">
+        </div>
+
+        <button class="submit-btn" onclick="saveSOAP()">
+            Save SOAP Notes
+        </button>
+
+        <div id="doctorSuccess" class="success"></div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>© 2026 HealthHub. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+let patientsQueue = [];
+
+let patientRecords = [];
+
+let currentPatientIndex = null;
+
+function showPatient(){
+
+    document.getElementById("patientSection").style.display = "block";
+
+    document.getElementById("doctorSection").style.display = "none";
+}
+
+function showDoctor(){
+
+    document.getElementById("doctorSection").style.display = "block";
+
+    document.getElementById("patientSection").style.display = "none";
+
+    renderQueue();
+
+    renderPatientRecords();
+}
+
+function submitPatient(){
+
+    const patient = {
+
+        id: Date.now(),
+
+        name: document.getElementById("pname").value,
+
+        address: document.getElementById("paddress").value,
+
+        age: document.getElementById("page").value,
+
+        sex: document.getElementById("psex").value,
+
+        pmh: document.getElementById("ppmh").value,
+
+        fh: document.getElementById("pfh").value,
+
+        cc: document.getElementById("pcc").value,
+
+        appointmentDate: document.getElementById("pdate").value,
+
+        appointmentTime: document.getElementById("ptime").value,
+
+        certificate: document.getElementById("pcert").value,
+
+        submittedTime: new Date(),
+
+        soap: {}
+    };
+
+    patientsQueue.push(patient);
+
+    document.getElementById("patientSuccess").innerHTML =
+    "Patient submitted successfully!";
+
+    clearPatientForm();
+}
+
+function renderQueue(){
+
+    const queueList = document.getElementById("queueList");
+
+    queueList.innerHTML = "";
+
+    if(patientsQueue.length === 0){
+
+        queueList.innerHTML =
+        "<p>No patients currently in queue.</p>";
+
+        return;
+    }
+
+    patientsQueue.forEach((patient, index) => {
+
+        const waitingMinutes =
+        Math.floor((new Date() - patient.submittedTime) / 60000);
+
+        queueList.innerHTML += `
+
+            <div class="queue-card"
+            onclick="openPatient(${index})">
+
+                <strong>${patient.name}</strong><br>
+
+                Chief Complaint: ${patient.cc}<br>
+
+                Queue Time:
+                ${waitingMinutes} minute(s)<br>
+
+                Appointment:
+                ${patient.appointmentDate}
+                ${patient.appointmentTime}
+
+            </div>
+        `;
+    });
+}
+
+function openPatient(index){
+
+    currentPatientIndex = index;
+
+    const patient = patientsQueue[index];
+
+    document.getElementById("patientDetails").innerHTML = `
+
+        <h3>${patient.name}</h3>
+
+        <p><strong>Address:</strong>
+        ${patient.address}</p>
+
+        <p><strong>Age:</strong>
+        ${patient.age}</p>
+
+        <p><strong>Sex:</strong>
+        ${patient.sex}</p>
+
+        <p><strong>Past Medical History:</strong>
+        ${patient.pmh}</p>
+
+        <p><strong>Family History:</strong>
+        ${patient.fh}</p>
+
+        <p><strong>Chief Complaint:</strong>
+        ${patient.cc}</p>
+
+        <p><strong>Medical Certificate Request:</strong>
+        ${patient.certificate}</p>
+
+        <p><strong>Appointment:</strong>
+        ${patient.appointmentDate}
+        ${patient.appointmentTime}</p>
+    `;
+}
+
+function saveSOAP(){
+
+    if(currentPatientIndex === null){
+
+        alert("Please select a patient first.");
+
+        return;
+    }
+
+    const patient = patientsQueue[currentPatientIndex];
+
+    patient.soap = {
+
+        subjective:
+        document.getElementById("subjective").value,
+
+        objective:
+        document.getElementById("objective").value,
+
+        assessment:
+        document.getElementById("assessment").value,
+
+        plan:
+        document.getElementById("plan").value,
+
+        followDate:
+        document.getElementById("followDate").value,
+
+        followTime:
+        document.getElementById("followTime").value
+    };
+
+    patientRecords.push(patient);
+
+    patientsQueue.splice(currentPatientIndex, 1);
+
+    currentPatientIndex = null;
+
+    document.getElementById("doctorSuccess").innerHTML =
+    "SOAP saved and patient transferred to records.";
+
+    clearSOAP();
+
+    document.getElementById("patientDetails").innerHTML =
+    "<h3>No Patient Selected</h3>";
+
+    renderQueue();
+
+    renderPatientRecords();
+}
+
+function renderPatientRecords(){
+
+    const recordsDiv =
+    document.getElementById("patientRecords");
+
+    recordsDiv.innerHTML = "";
+
+    if(patientRecords.length === 0){
+
+        recordsDiv.innerHTML =
+        "<p>No patient records yet.</p>";
+
+        return;
+    }
+
+    patientRecords.forEach((patient) => {
+
+        recordsDiv.innerHTML += `
+
+            <div class="queue-card"
+            onclick="viewRecord(${patient.id})">
+
+                <strong>${patient.name}</strong><br>
+
+                Follow-Up:
+                ${patient.soap.followDate || "N/A"}
+
+            </div>
+        `;
+    });
+}
+
+function viewRecord(patientId){
+
+    const patient =
+    patientRecords.find(p => p.id === patientId);
+
+    if(!patient) return;
+
+    document.getElementById("patientDetails").innerHTML = `
+
+        <h3>${patient.name}</h3>
+
+        <p><strong>Address:</strong>
+        ${patient.address}</p>
+
+        <p><strong>Age:</strong>
+        ${patient.age}</p>
+
+        <p><strong>Sex:</strong>
+        ${patient.sex}</p>
+
+        <p><strong>Chief Complaint:</strong>
+        ${patient.cc}</p>
+
+        <hr style="margin:15px 0;">
+
+        <h3>SOAP NOTES</h3>
+
+        <p><strong>S:</strong>
+        ${patient.soap.subjective}</p>
+
+        <p><strong>O:</strong>
+        ${patient.soap.objective}</p>
+
+        <p><strong>A:</strong>
+        ${patient.soap.assessment}</p>
+
+        <p><strong>P:</strong>
+        ${patient.soap.plan}</p>
+
+        <p><strong>Follow-Up:</strong>
+        ${patient.soap.followDate}
+        ${patient.soap.followTime}</p>
+    `;
+}
+
+function searchPatient(){
+
+    const search =
+    document.getElementById("searchPatient")
+    .value
+    .toLowerCase();
+
+    const recordsDiv =
+    document.getElementById("patientRecords");
+
+    recordsDiv.innerHTML = "";
+
+    const filtered =
+    patientRecords.filter(patient =>
+        patient.name.toLowerCase().includes(search)
+    );
+
+    if(filtered.length === 0){
+
+        recordsDiv.innerHTML =
+        "<p>No patient found.</p>";
+
+        return;
+    }
+
+    filtered.forEach((patient) => {
+
+        recordsDiv.innerHTML += `
+
+            <div class="queue-card"
+            onclick="viewRecord(${patient.id})">
+
+                <strong>${patient.name}</strong><br>
+
+                Follow-Up:
+                ${patient.soap.followDate || "N/A"}
+
+            </div>
+        `;
+    });
+}
+
+function clearSOAP(){
+
+    document.getElementById("subjective").value = "";
+
+    document.getElementById("objective").value = "";
+
+    document.getElementById("assessment").value = "";
+
+    document.getElementById("plan").value = "";
+
+    document.getElementById("followDate").value = "";
+
+    document.getElementById("followTime").value = "";
+
+    document.getElementById("imagePreview").innerHTML = "";
+}
+
+function clearPatientForm(){
+
+    document.getElementById("pname").value = "";
+
+    document.getElementById("paddress").value = "";
+
+    document.getElementById("page").value = "";
+
+    document.getElementById("psex").value = "Male";
+
+    document.getElementById("ppmh").value = "";
+
+    document.getElementById("pfh").value = "";
+
+    document.getElementById("pcc").value = "";
+
+    document.getElementById("pdate").value = "";
+
+    document.getElementById("ptime").value = "";
+
+    document.getElementById("pcert").value = "";
+}
+
+document.getElementById("labImages")
+.addEventListener("change", function(event){
+
+    const preview =
+    document.getElementById("imagePreview");
+
+    preview.innerHTML = "";
+
+    const files = event.target.files;
+
+    for(let i = 0; i < files.length; i++){
+
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+
+            const img =
+            document.createElement("img");
+
+            img.src = e.target.result;
+
+            preview.appendChild(img);
+        };
+
+        reader.readAsDataURL(files[i]);
+    }
+});
+
+</script>
+
+</body>
+</html>
